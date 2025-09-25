@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2iyby3ci1cv5"]
+
+[ext_resource type="Script" uid="uid://bks207wmgwih5" path="res://Scenes/Bullet.cs" id="1_oduel"]
+[ext_resource type="Texture2D" uid="uid://dar8jwvxkh770" path="res://sprites/Bullet.png" id="1_xjght"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oduel"]
+radius = 6.6666665
+
+[node name="Bullet" type="CharacterBody2D" groups=["Bullets"]]
+scale = Vector2(0.15, 0.15)
+collision_layer = 4
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_oduel")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_xjght")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_oduel")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-13.333333, -13.333333, 26.666664, 26.666666)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnVisibilityNotifier2DScreenExited"]

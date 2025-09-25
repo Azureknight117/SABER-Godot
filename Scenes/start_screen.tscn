@@ -1,0 +1,149 @@
+[gd_scene load_steps=11 format=3 uid="uid://dan768vf7sdo1"]
+
+[ext_resource type="Script" uid="uid://b06hwr2n04h8w" path="res://Scripts/StartScreen.cs" id="1_60ddj"]
+[ext_resource type="FontFile" uid="uid://701fjgp1te6t" path="res://fonts/neuropolitical.ttf" id="2_60ddj"]
+[ext_resource type="Theme" uid="uid://popbhx7revof" path="res://Scenes/Theme/start_screen.tres" id="3_60ddj"]
+[ext_resource type="AudioStream" uid="uid://cpp61gxooqwc7" path="res://audio/UIBeep_Lock On_05.wav" id="4_5e717"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_i826k"]
+font = ExtResource("2_60ddj")
+font_size = 30
+font_color = Color(0.99607843, 0.05490196, 0.14117648, 1)
+outline_size = 2
+outline_color = Color(0.2231029, 0.2231029, 0.22310287, 1)
+
+[sub_resource type="Theme" id="Theme_ainjc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_60ddj"]
+font = ExtResource("2_60ddj")
+
+[sub_resource type="FontFile" id="FontFile_5e717"]
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/12/0/ascent = 0.0
+cache/0/12/0/descent = 0.0
+cache/0/12/0/underline_position = 0.0
+cache/0/12/0/underline_thickness = 0.0
+cache/0/12/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_nqnrp"]
+font = SubResource("FontFile_5e717")
+font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_mtlf8"]
+font = ExtResource("2_60ddj")
+font_size = 12
+
+[node name="StartScreen" type="Node2D" node_paths=PackedStringArray("menus", "buttonSfx")]
+process_mode = 3
+script = ExtResource("1_60ddj")
+menus = [NodePath("CanvasLayer/CenterContainer/Main"), NodePath("CanvasLayer/CenterContainer/Controls"), NodePath("CanvasLayer/CenterContainer/Credits")]
+buttonSfx = NodePath("Button click sfx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+offset_right = 324.0
+offset_bottom = 184.0
+color = Color(0.2231029, 0.2231029, 0.22310287, 1)
+
+[node name="Title" type="Label" parent="CanvasLayer"]
+offset_right = 320.0
+offset_bottom = 180.0
+text = "SAB-3R"
+label_settings = SubResource("LabelSettings_i826k")
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+offset_top = 45.0
+offset_right = 320.0
+offset_bottom = 135.0
+
+[node name="Main" type="VBoxContainer" parent="CanvasLayer/CenterContainer"]
+layout_mode = 2
+theme = ExtResource("3_60ddj")
+theme_override_constants/separation = 6
+
+[node name="Start" type="Button" parent="CanvasLayer/CenterContainer/Main"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Start"
+
+[node name="Controls" type="Button" parent="CanvasLayer/CenterContainer/Main"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Controls"
+
+[node name="Credits" type="Button" parent="CanvasLayer/CenterContainer/Main"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Credits"
+
+[node name="Quit" type="Button" parent="CanvasLayer/CenterContainer/Main"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Quit"
+
+[node name="Controls" type="VBoxContainer" parent="CanvasLayer/CenterContainer"]
+visible = false
+layout_mode = 2
+theme = SubResource("Theme_ainjc")
+
+[node name="Label" type="Label" parent="CanvasLayer/CenterContainer/Controls"]
+layout_mode = 2
+text = "Controls:"
+label_settings = SubResource("LabelSettings_60ddj")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/CenterContainer/Controls"]
+layout_mode = 2
+text = "Movement: WASD
+Aim: Mouse
+Shoot:Left mouse click"
+label_settings = SubResource("LabelSettings_nqnrp")
+
+[node name="BackButton" type="Button" parent="CanvasLayer/CenterContainer/Controls"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 12
+text = "Back
+"
+
+[node name="Credits" type="VBoxContainer" parent="CanvasLayer/CenterContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="CanvasLayer/CenterContainer/Credits"]
+layout_mode = 2
+text = "By AzureKnight117"
+label_settings = SubResource("LabelSettings_mtlf8")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/CenterContainer/Credits"]
+layout_mode = 2
+text = "Assets used:
+Music by: One Man Symphony"
+label_settings = SubResource("LabelSettings_mtlf8")
+horizontal_alignment = 1
+
+[node name="BackButton2" type="Button" parent="CanvasLayer/CenterContainer/Credits"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 12
+text = "Back
+"
+
+[node name="Button click sfx" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(122, 45)
+stream = ExtResource("4_5e717")
+
+[connection signal="pressed" from="CanvasLayer/CenterContainer/Main/Start" to="." method="OnStartPressed"]
+[connection signal="pressed" from="CanvasLayer/CenterContainer/Main/Controls" to="." method="OnControlsPressed"]
+[connection signal="pressed" from="CanvasLayer/CenterContainer/Main/Credits" to="." method="OnCreditsPressed"]
+[connection signal="pressed" from="CanvasLayer/CenterContainer/Main/Quit" to="." method="OnQuitPressed"]
+[connection signal="pressed" from="CanvasLayer/CenterContainer/Controls/BackButton" to="." method="OnBackButtonPressed"]
+[connection signal="pressed" from="CanvasLayer/CenterContainer/Credits/BackButton2" to="." method="OnBackButtonPressed"]

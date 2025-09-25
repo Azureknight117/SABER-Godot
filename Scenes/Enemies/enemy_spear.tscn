@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://gsxsjvg2wqoe"]
+
+[ext_resource type="PackedScene" uid="uid://dqeajcuu5pch0" path="res://Scenes/Enemies/enemy_base.tscn" id="1_1sgrh"]
+[ext_resource type="Texture2D" uid="uid://4homcpl4874q" path="res://sprites/Spear.png" id="2_a1xab"]
+[ext_resource type="Script" uid="uid://b6v5kpkaujlv" path="res://Scenes/Enemies/EnemySpear.cs" id="2_vkyfs"]
+[ext_resource type="Shader" uid="uid://bcw5r2tw6u8os" path="res://materials/Flash.gdshader" id="3_vkyfs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rt1uq"]
+resource_local_to_scene = true
+shader = ExtResource("3_vkyfs")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_value = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkyfs"]
+size = Vector2(29.600004, 8)
+
+[node name="EnemySpear" groups=["Enemies"] instance=ExtResource("1_1sgrh")]
+scale = Vector2(1.25, 1.25)
+collision_layer = 2
+script = ExtResource("2_vkyfs")
+launchSpeedMultiplier = 10
+maxHP = 2
+fireRate = 5.0
+
+[node name="Sprite2D" parent="." index="0"]
+material = SubResource("ShaderMaterial_rt1uq")
+rotation = 1.5707964
+texture = ExtResource("2_a1xab")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(-0.39999995, 0)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_vkyfs")

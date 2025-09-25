@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://b06uwljojdnto"]
+
+[ext_resource type="PackedScene" uid="uid://c2iyby3ci1cv5" path="res://Scenes/bullet.tscn" id="1_tcvu8"]
+[ext_resource type="Texture2D" uid="uid://d3b28fc7e8jit" path="res://sprites/Arrow.png" id="2_54jiv"]
+
+[node name="EnemyBullet" instance=ExtResource("1_tcvu8")]
+scale = Vector2(0.5, 0.5)
+collision_mask = 1
+speed = 300
+
+[node name="Sprite2D" parent="." index="0"]
+position = Vector2(-3.5, 0)
+rotation = 1.5707964
+texture = ExtResource("2_54jiv")
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="2"]
+rect = Rect2(-6, -8, 11.999999, 16)

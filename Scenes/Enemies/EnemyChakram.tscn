@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://df5n3mwrqun2m"]
+
+[ext_resource type="PackedScene" uid="uid://dqeajcuu5pch0" path="res://Scenes/Enemies/enemy_base.tscn" id="1_g56mi"]
+[ext_resource type="Script" uid="uid://rbyvpyi8cjwk" path="res://Scenes/Enemies/EnemyChakram.cs" id="2_pkbpl"]
+[ext_resource type="Shader" uid="uid://bcw5r2tw6u8os" path="res://materials/Flash.gdshader" id="3_extjc"]
+[ext_resource type="Texture2D" uid="uid://byfpwiqsg7dc4" path="res://sprites/Chakhram.png" id="4_jejqo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5243p"]
+resource_local_to_scene = true
+shader = ExtResource("3_extjc")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_value = 0.0
+
+[node name="Enemy_Chakram" node_paths=PackedStringArray("image") groups=["Enemies"] instance=ExtResource("1_g56mi")]
+scale = Vector2(0.75, 0.75)
+collision_layer = 2
+collision_mask = 9
+script = ExtResource("2_pkbpl")
+image = NodePath("Sprite2D")
+rotationSpeed = 5.0
+speed = 2
+maxHP = 2
+
+[node name="Sprite2D" parent="." index="0"]
+material = SubResource("ShaderMaterial_5243p")
+texture = ExtResource("4_jejqo")

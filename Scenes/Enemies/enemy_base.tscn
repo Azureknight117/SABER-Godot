@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=3 uid="uid://dqeajcuu5pch0"]
+
+[ext_resource type="Texture2D" uid="uid://b8xmqsm043j2m" path="res://sprites/Crossbow.png" id="1_rnxs8"]
+[ext_resource type="Script" uid="uid://dirrdfewen7i0" path="res://Scenes/Enemies/EnemyBase.cs" id="1_vu4yt"]
+[ext_resource type="Shader" uid="uid://bcw5r2tw6u8os" path="res://materials/Flash.gdshader" id="2_wmxvo"]
+[ext_resource type="AudioStream" uid="uid://dvawusfh8kim2" path="res://audio/LaserShoot.wav" id="4_sgjdr"]
+[ext_resource type="AudioStream" uid="uid://cowmk3o7w51qe" path="res://audio/explosion.wav" id="5_5xbfy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wmxvo"]
+resource_local_to_scene = true
+shader = ExtResource("2_wmxvo")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_value = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vu4yt"]
+radius = 17.0
+
+[sub_resource type="Animation" id="Animation_b1gup"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_wmxvo"]
+resource_name = "flash"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sgjdr"]
+_data = {
+&"RESET": SubResource("Animation_b1gup"),
+&"flash": SubResource("Animation_wmxvo")
+}
+
+[node name="EnemyBase" type="CharacterBody2D" node_paths=PackedStringArray("flashAnimation", "attackSfx", "dieSfx")]
+motion_mode = 1
+script = ExtResource("1_vu4yt")
+speed = 1000
+flashAnimation = NodePath("FlashAnimation")
+attackSfx = NodePath("AttackSFX")
+dieSfx = NodePath("DieSFX")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_wmxvo")
+texture = ExtResource("1_rnxs8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vu4yt")
+
+[node name="FlashAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_sgjdr")
+}
+
+[node name="AttackSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_sgjdr")
+
+[node name="DieSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_5xbfy")

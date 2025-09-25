@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8o5qjwjw0rvw"]
+
+[ext_resource type="Texture2D" uid="uid://bt0gaubqvojs8" path="res://sprites/Dagger.png" id="1_ts825"]
+[ext_resource type="Script" uid="uid://brg1b6m3ic5tc" path="res://Player/Dagger.cs" id="1_us5cm"]
+
+[node name="Dagger" type="Node2D"]
+script = ExtResource("1_us5cm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ts825")
+
+[node name="DaggerBulletSpawn" type="Marker2D" parent="."]
+position = Vector2(0, -19)

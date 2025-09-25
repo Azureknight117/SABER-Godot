@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://box6giejpqjfm"]
+
+[ext_resource type="PackedScene" uid="uid://dvrkt32lvv6kr" path="res://Scenes/PickUps/pickup_dagger.tscn" id="1_ul8mg"]
+[ext_resource type="Texture2D" uid="uid://ck7awrea3uvij" path="res://sprites/Shield.png" id="2_btggh"]
+[ext_resource type="Script" uid="uid://cwfa67udcisek" path="res://Scripts/Pickups/PowerUpShield.cs" id="2_s55s6"]
+
+[node name="pickup_shield" instance=ExtResource("1_ul8mg")]
+script = ExtResource("2_s55s6")
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_btggh")

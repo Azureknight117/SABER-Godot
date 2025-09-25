@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://dspsem1ksdqti"]
+
+[ext_resource type="PackedScene" uid="uid://cbevebptlsuak" path="res://Scenes/PickUps/pickup_base.tscn" id="1_h0uvr"]
+[ext_resource type="Script" uid="uid://c8edr6fq8duwl" path="res://Scripts/Pickups/PowerUpDamage.cs" id="2_o0vph"]
+[ext_resource type="Texture2D" uid="uid://bbxwvfyrnduc5" path="res://sprites/Damage_PowerUp.png" id="3_ateqt"]
+
+[node name="pickup_Damage" instance=ExtResource("1_h0uvr")]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("2_o0vph")
+buffAmount = 2
+buffTime = 5.0
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("3_ateqt")

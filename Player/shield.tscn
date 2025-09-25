@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://qgrcoao22qir"]
+
+[ext_resource type="Texture2D" uid="uid://ck7awrea3uvij" path="res://sprites/Shield.png" id="1_x4en3"]
+[ext_resource type="Script" uid="uid://dgeq3meifkeoo" path="res://Player/Shield.cs" id="1_yplkx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yplkx"]
+size = Vector2(12, 33)
+
+[node name="Shield" type="Area2D" groups=["Shield"]]
+collision_mask = 6
+script = ExtResource("1_yplkx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_x4en3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_yplkx")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

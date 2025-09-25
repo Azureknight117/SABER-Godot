@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbevebptlsuak"]
+
+[ext_resource type="Script" uid="uid://dxt2twrdl7jsu" path="res://Scripts/Pickups/PickupBase.cs" id="1_loovw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_loovw"]
+size = Vector2(32, 32)
+
+[node name="PickupBase" type="Area2D"]
+scale = Vector2(0.75, 0.75)
+collision_mask = 9
+script = ExtResource("1_loovw")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_loovw")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

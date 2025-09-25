@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://cxvqjrddtvsen"]
+
+[ext_resource type="PackedScene" uid="uid://cbevebptlsuak" path="res://Scenes/PickUps/pickup_base.tscn" id="1_sfsvh"]
+[ext_resource type="Script" uid="uid://drmf5isdt606r" path="res://Scripts/Pickups/PowerUpHeal.cs" id="2_d4lqk"]
+[ext_resource type="Texture2D" uid="uid://c2xb68u7n2wq1" path="res://sprites/Wrench_PowerUp.png" id="2_uw6pk"]
+
+[node name="pickup_Heal" instance=ExtResource("1_sfsvh")]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("2_d4lqk")
+healAmount = 1
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_uw6pk")

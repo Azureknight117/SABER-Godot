@@ -1,0 +1,114 @@
+[gd_scene load_steps=13 format=3 uid="uid://2bmred6r2q81"]
+
+[ext_resource type="Script" uid="uid://q1o4glkmeum6" path="res://Player/Player.cs" id="1_4ntmi"]
+[ext_resource type="Texture2D" uid="uid://c3dxkr06lritf" path="res://sprites/Saber.png" id="1_l8h54"]
+[ext_resource type="Shader" uid="uid://bcw5r2tw6u8os" path="res://materials/Flash.gdshader" id="2_btcbx"]
+[ext_resource type="Animation" uid="uid://ctudcl04go4l5" path="res://Animation/Flash.res" id="4_gwnis"]
+[ext_resource type="AudioStream" uid="uid://dvawusfh8kim2" path="res://audio/LaserShoot.wav" id="5_fhl08"]
+[ext_resource type="AudioStream" uid="uid://sng7d505514j" path="res://audio/Hit.wav" id="6_vtle1"]
+[ext_resource type="AudioStream" uid="uid://cowmk3o7w51qe" path="res://audio/explosion.wav" id="7_vtle1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gwnis"]
+resource_local_to_scene = true
+shader = ExtResource("2_btcbx")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_value = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ntmi"]
+size = Vector2(33, 9)
+
+[sub_resource type="Animation" id="Animation_gwnis"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k53q1"]
+_data = {
+&"Flash": ExtResource("4_gwnis"),
+&"RESET": SubResource("Animation_gwnis")
+}
+
+[sub_resource type="CSharpScript" id="CSharpScript_k53q1"]
+script/source = "using Godot;
+using System;
+
+public partial class Shield : CharacterBody2D
+{
+    public override void _PhysicsProcess(double delta)
+    {
+        var collision = MoveAndCollide(Velocity * (float)delta);
+        if (collision != null)
+        {
+            if (((CharacterBody2D)collision.GetCollider()).IsInGroup(\"Enemies\"))
+            {
+                //HitWithKnockback(2, (CharacterBody2D)collision.GetCollider());
+            }
+        }
+        // Position += knockBack * speed * (float)delta;
+        // knockBack = knockBack.Lerp(Vector2.Zero, 0.1f);
+
+    }
+}
+"
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("collider", "sprite", "flashAnimation", "daggerHolder", "shieldHolder", "bulletSfx", "hurtSfx", "dieSfx")]
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_4ntmi")
+speed = 150
+collider = NodePath("Collider")
+sprite = NodePath("Sprite")
+flashAnimation = NodePath("FlashAnimation")
+daggerHolder = NodePath("DaggerHolder")
+shieldHolder = NodePath("ShieldHolder")
+bulletSfx = NodePath("BulletSFX")
+hurtSfx = NodePath("HurtSFX")
+dieSfx = NodePath("DieSFX")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_gwnis")
+rotation = 1.5707964
+texture = ExtResource("1_l8h54")
+
+[node name="BulletSpawn" type="Marker2D" parent="."]
+position = Vector2(17, -1)
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_4ntmi")
+
+[node name="FlashAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_k53q1")
+}
+
+[node name="DaggerHolder" type="Marker2D" parent="."]
+position = Vector2(-4.000002, -17)
+rotation = 1.5707964
+scale = Vector2(0.75, 0.75)
+script = SubResource("CSharpScript_k53q1")
+
+[node name="ShieldHolder" type="Marker2D" parent="."]
+position = Vector2(-25.000002, 1.1368684e-13)
+rotation = 3.1415927
+scale = Vector2(0.75, 0.75)
+script = SubResource("CSharpScript_k53q1")
+
+[node name="BulletSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_fhl08")
+
+[node name="HurtSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_vtle1")
+
+[node name="DieSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_vtle1")

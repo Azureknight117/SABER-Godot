@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bbaigegglvsyo"
+path="res://.godot/imported/One Man Symphony - A Wrench In The Works (Free) - 03 Shattering The Illusion (Action 01).wav-b444a949cf90ad52f0789a3290f48edb.sample"
+
+[deps]
+
+source_file="res://audio/One Man Symphony - A Wrench In The Works (Free) - 03 Shattering The Illusion (Action 01).wav"
+dest_files=["res://.godot/imported/One Man Symphony - A Wrench In The Works (Free) - 03 Shattering The Illusion (Action 01).wav-b444a949cf90ad52f0789a3290f48edb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

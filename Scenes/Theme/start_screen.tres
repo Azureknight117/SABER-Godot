@@ -1,0 +1,11 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://popbhx7revof"]
+
+[ext_resource type="FontFile" uid="uid://701fjgp1te6t" path="res://fonts/neuropolitical.ttf" id="1_aqyjb"]
+
+[resource]
+default_font = ExtResource("1_aqyjb")
+default_font_size = 12
+Button/font_sizes/font_size = 12
+Button/fonts/font = ExtResource("1_aqyjb")
+Button/styles/focus = null
+Button/styles/pressed = null

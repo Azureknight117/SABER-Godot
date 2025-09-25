@@ -1,0 +1,347 @@
+[gd_scene load_steps=29 format=3 uid="uid://b5gf5nsjrukii"]
+
+[ext_resource type="Script" uid="uid://d0i3lg76xydcx" path="res://GameManager.cs" id="1_7mycd"]
+[ext_resource type="PackedScene" uid="uid://2bmred6r2q81" path="res://Player/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dis3vw8f8lgbm" path="res://Scenes/Enemies/enemy_crossbow.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://c6axgsgy5o7b8" path="res://Scripts/EnemyResource.cs" id="3_272bh"]
+[ext_resource type="PackedScene" uid="uid://gsxsjvg2wqoe" path="res://Scenes/Enemies/enemy_spear.tscn" id="3_h2yge"]
+[ext_resource type="FontFile" uid="uid://701fjgp1te6t" path="res://fonts/neuropolitical.ttf" id="6_21xkr"]
+[ext_resource type="PackedScene" uid="uid://cxvqjrddtvsen" path="res://Scenes/PickUps/pickup_heal.tscn" id="6_hptm8"]
+[ext_resource type="PackedScene" uid="uid://dspsem1ksdqti" path="res://Scenes/PickUps/pickup_damage.tscn" id="7_6bp64"]
+[ext_resource type="AudioStream" uid="uid://bbaigegglvsyo" path="res://audio/One Man Symphony - A Wrench In The Works (Free) - 03 Shattering The Illusion (Action 01).wav" id="7_344ge"]
+[ext_resource type="Script" uid="uid://cu704xijohk2n" path="res://Scripts/MusicPlayer.cs" id="8_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://box6giejpqjfm" path="res://Scenes/PickUps/pickup_shield.tscn" id="9_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://df5n3mwrqun2m" path="res://Scenes/Enemies/EnemyChakram.tscn" id="11_d1ilt"]
+[ext_resource type="PackedScene" uid="uid://dvrkt32lvv6kr" path="res://Scenes/PickUps/pickup_dagger.tscn" id="12_6iyac"]
+[ext_resource type="Theme" uid="uid://popbhx7revof" path="res://Scenes/Theme/start_screen.tres" id="12_jkdf5"]
+[ext_resource type="Script" uid="uid://dojui6n5je45w" path="res://Scenes/PauseMenu.cs" id="14_k12tt"]
+
+[sub_resource type="Resource" id="Resource_7mycd"]
+script = ExtResource("3_272bh")
+enemyScene = ExtResource("2_0xm2m")
+metadata/_custom_type_script = "uid://c6axgsgy5o7b8"
+
+[sub_resource type="Resource" id="Resource_272bh"]
+script = ExtResource("3_272bh")
+enemySpawnValue = 2
+enemyScene = ExtResource("3_h2yge")
+metadata/_custom_type_script = "uid://c6axgsgy5o7b8"
+
+[sub_resource type="Resource" id="Resource_d1ilt"]
+script = ExtResource("3_272bh")
+enemySpawnValue = 2
+enemyScene = ExtResource("11_d1ilt")
+metadata/_custom_type_script = "uid://c6axgsgy5o7b8"
+
+[sub_resource type="LabelSettings" id="LabelSettings_6bp64"]
+font = ExtResource("6_21xkr")
+
+[sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
+font = ExtResource("6_21xkr")
+font_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_272bh"]
+font = ExtResource("6_21xkr")
+font_size = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_lquwl"]
+font_size = 8
+font_color = Color(0, 0.95632356, 0.4156566, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_21xkr"]
+font_size = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_344ge"]
+font = ExtResource("6_21xkr")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d1ilt"]
+resource_local_to_scene = true
+size = Vector2(326, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hptm8"]
+size = Vector2(332, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6iyac"]
+size = Vector2(13, 189)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdnlq"]
+size = Vector2(20, 200)
+
+[node name="Main" type="Node2D" node_paths=PackedStringArray("enemySpawnPoints", "enemyParent", "levelNumber", "waveNumber", "centerText", "UIButtons", "pauseMenu", "DebugParent", "playerDamageDebug", "killCountDebug", "spawnProbabilityDebug")]
+script = ExtResource("1_7mycd")
+enemySpawnList = Array[Object]([SubResource("Resource_7mycd"), SubResource("Resource_272bh"), SubResource("Resource_d1ilt")])
+gameEnemySpawnList = Array[Object]([])
+enemySpawnPoints = [NodePath("SpawnPointHolder/EnemySpawn1"), NodePath("SpawnPointHolder/EnemySpawn2"), NodePath("SpawnPointHolder/EnemySpawn3"), NodePath("SpawnPointHolder/EnemySpawn4"), NodePath("SpawnPointHolder/EnemySpawn5"), NodePath("SpawnPointHolder/EnemySpawn6"), NodePath("SpawnPointHolder/EnemySpawn7"), NodePath("SpawnPointHolder/EnemySpawn8"), NodePath("SpawnPointHolder/EnemySpawn9"), NodePath("SpawnPointHolder/EnemySpawn10"), NodePath("SpawnPointHolder/EnemySpawn11"), NodePath("SpawnPointHolder/EnemySpawn12"), NodePath("SpawnPointHolder/EnemySpawn13"), NodePath("SpawnPointHolder/EnemySpawn14"), NodePath("SpawnPointHolder/EnemySpawn15"), NodePath("SpawnPointHolder/EnemySpawn16"), NodePath("SpawnPointHolder/EnemySpawn17"), NodePath("SpawnPointHolder/EnemySpawn18"), NodePath("SpawnPointHolder/EnemySpawn19"), NodePath("SpawnPointHolder/EnemySpawn20"), NodePath("SpawnPointHolder/EnemySpawn21"), NodePath("SpawnPointHolder/EnemySpawn22"), NodePath("SpawnPointHolder/EnemySpawn23"), NodePath("SpawnPointHolder/EnemySpawn24"), NodePath("SpawnPointHolder/EnemySpawn25")]
+enemyParent = NodePath("EnemyParent")
+levelNumber = NodePath("UI/LevelNum")
+waveNumber = NodePath("UI/WaveNum")
+centerText = NodePath("UI/CenterContainer/VictoryText")
+powerUpList = Array[PackedScene]([ExtResource("7_6bp64"), ExtResource("6_hptm8"), ExtResource("12_6iyac"), ExtResource("9_fdnlq")])
+UIButtons = NodePath("UI/UIButtons")
+pauseMenu = NodePath("UI/PauseMenu")
+DebugParent = NodePath("UI/DebugStates")
+playerDamageDebug = NodePath("UI/DebugStates/DamageDebug")
+killCountDebug = NodePath("UI/DebugStates/PowerupCounter")
+spawnProbabilityDebug = NodePath("UI/DebugStates/PowerUpProbability")
+
+[node name="Player" parent="." node_paths=PackedStringArray("healthUI") groups=["Player"] instance=ExtResource("1_ig7tw")]
+position = Vector2(161, 83)
+rotation = -1.5707964
+healthUI = NodePath("../UI/PlayerHealth")
+
+[node name="SpawnPointHolder" type="Node" parent="."]
+
+[node name="EnemySpawn1" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(72, 34)
+
+[node name="EnemySpawn2" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(128, 34)
+
+[node name="EnemySpawn3" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(188, 34)
+
+[node name="EnemySpawn4" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(248, 34)
+
+[node name="EnemySpawn5" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(248, 79)
+
+[node name="EnemySpawn6" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(249, 126)
+
+[node name="EnemySpawn7" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(190, 126)
+
+[node name="EnemySpawn8" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(129, 126)
+
+[node name="EnemySpawn9" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(77, 125)
+
+[node name="EnemySpawn10" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(77, 83)
+
+[node name="EnemySpawn11" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(129, 83)
+
+[node name="EnemySpawn12" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(161, 83)
+
+[node name="EnemySpawn13" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(190, 83)
+
+[node name="EnemySpawn14" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(191, 159)
+
+[node name="EnemySpawn15" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(249, 159)
+
+[node name="EnemySpawn16" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(129, 159)
+
+[node name="EnemySpawn17" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(77, 158)
+
+[node name="EnemySpawn18" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(37, 158)
+
+[node name="EnemySpawn19" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(37, 126)
+
+[node name="EnemySpawn20" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(37, 85)
+
+[node name="EnemySpawn21" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(37, 35)
+
+[node name="EnemySpawn22" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(292, 33)
+
+[node name="EnemySpawn23" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(293, 79)
+
+[node name="EnemySpawn24" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(293, 127)
+
+[node name="EnemySpawn25" type="Marker2D" parent="SpawnPointHolder"]
+position = Vector2(293, 161)
+
+[node name="EnemyParent" type="Node2D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="BulletHolder" type="Node" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="LevelNum" type="Label" parent="UI"]
+offset_left = 279.0
+offset_right = 319.0
+offset_bottom = 23.0
+text = "1"
+label_settings = SubResource("LabelSettings_6bp64")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveNum" type="Label" parent="UI"]
+offset_left = 279.0
+offset_top = 19.0
+offset_right = 319.0
+offset_bottom = 42.0
+text = "1"
+label_settings = SubResource("LabelSettings_7mycd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveWord" type="Label" parent="UI/WaveNum"]
+layout_mode = 0
+offset_left = -15.0
+offset_top = 7.0
+offset_right = 25.0
+offset_bottom = 30.0
+text = "Wave:"
+label_settings = SubResource("LabelSettings_272bh")
+
+[node name="PlayerHealth" type="Label" parent="UI"]
+offset_left = 279.0
+offset_top = 155.0
+offset_right = 319.0
+offset_bottom = 178.0
+text = "1"
+label_settings = SubResource("LabelSettings_lquwl")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DebugStates" type="HBoxContainer" parent="UI"]
+visible = false
+offset_top = 152.0
+offset_right = 40.0
+offset_bottom = 192.0
+
+[node name="DamageDebug" type="Label" parent="UI/DebugStates"]
+layout_mode = 2
+text = "Damage: 1"
+label_settings = SubResource("LabelSettings_21xkr")
+
+[node name="PowerupCounter" type="Label" parent="UI/DebugStates"]
+layout_mode = 2
+text = "Killcount: 1"
+label_settings = SubResource("LabelSettings_21xkr")
+
+[node name="PowerUpProbability" type="Label" parent="UI/DebugStates"]
+layout_mode = 2
+text = "Probability"
+label_settings = SubResource("LabelSettings_21xkr")
+
+[node name="CenterContainer" type="CenterContainer" parent="UI"]
+offset_left = 106.0
+offset_top = 34.0
+offset_right = 212.0
+offset_bottom = 74.0
+
+[node name="VictoryText" type="Label" parent="UI/CenterContainer"]
+layout_mode = 2
+text = "YOU WIN!!"
+label_settings = SubResource("LabelSettings_344ge")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UIButtons" type="VBoxContainer" parent="UI"]
+visible = false
+offset_left = 131.0
+offset_top = 67.0
+offset_right = 186.0
+offset_bottom = 117.0
+theme = ExtResource("12_jkdf5")
+
+[node name="MenuButton" type="Button" parent="UI/UIButtons"]
+layout_mode = 2
+theme = ExtResource("12_jkdf5")
+text = "Menu"
+
+[node name="QuitButton" type="Button" parent="UI/UIButtons"]
+layout_mode = 2
+theme = ExtResource("12_jkdf5")
+text = "Quit"
+
+[node name="PauseMenu" type="VBoxContainer" parent="UI"]
+process_mode = 2
+visible = false
+offset_left = 106.0
+offset_top = 45.0
+offset_right = 212.0
+offset_bottom = 118.0
+theme = ExtResource("12_jkdf5")
+script = ExtResource("14_k12tt")
+
+[node name="VictoryText2" type="Label" parent="UI/PauseMenu"]
+layout_mode = 2
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_344ge")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resume" type="Button" parent="UI/PauseMenu"]
+layout_mode = 2
+theme = ExtResource("12_jkdf5")
+text = "Resume"
+
+[node name="MenuButton2" type="Button" parent="UI/PauseMenu"]
+layout_mode = 2
+theme = ExtResource("12_jkdf5")
+text = "Menu"
+
+[node name="QuitButton" type="Button" parent="UI/PauseMenu"]
+layout_mode = 2
+theme = ExtResource("12_jkdf5")
+text = "Quit"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_344ge")
+volume_db = -15.585
+autoplay = true
+script = ExtResource("8_ynf5e")
+
+[node name="Node" type="Node" parent="."]
+
+[node name="Border2" type="StaticBody2D" parent="Node"]
+position = Vector2(5, 190)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/Border2"]
+position = Vector2(153, -4.5)
+shape = SubResource("RectangleShape2D_d1ilt")
+
+[node name="Border" type="StaticBody2D" parent="Node"]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/Border"]
+position = Vector2(156, -5.5)
+shape = SubResource("RectangleShape2D_hptm8")
+
+[node name="Border3" type="StaticBody2D" parent="Node"]
+position = Vector2(5, 111)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/Border3"]
+position = Vector2(-10.5, -15.5)
+shape = SubResource("RectangleShape2D_6iyac")
+
+[node name="Border4" type="StaticBody2D" parent="Node"]
+position = Vector2(341, 111)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/Border4"]
+position = Vector2(-10.5, -16)
+shape = SubResource("RectangleShape2D_fdnlq")
+
+[connection signal="pressed" from="UI/UIButtons/MenuButton" to="." method="OnMenuButtonPressed"]
+[connection signal="pressed" from="UI/UIButtons/QuitButton" to="." method="OnQuitButtonPressed"]
+[connection signal="pressed" from="UI/PauseMenu/Resume" to="UI/PauseMenu" method="OnResumeButtonPressed"]
+[connection signal="pressed" from="UI/PauseMenu/MenuButton2" to="." method="OnMenuButtonPressed"]
+[connection signal="pressed" from="UI/PauseMenu/QuitButton" to="." method="OnQuitButtonPressed"]
+[connection signal="finished" from="AudioStreamPlayer2D" to="." method="OnFinish"]
